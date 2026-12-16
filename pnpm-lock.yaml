@@ -8,6 +8,9 @@ importers:
 
   .:
     dependencies:
+      '@fullybakedlabs/analytics':
+        specifier: git+https://github.com/FullyBakedLabs/analytics.git#v0.1.1
+        version: git+https://github.com/FullyBakedLabs/analytics.git#9243045fbd8d155adf03d424a5acb8bf1085c5e2
       date-fns:
         specifier: ^4.1.0
         version: 4.1.0
@@ -900,6 +903,11 @@ packages:
 
   '@firebase/webchannel-wrapper@1.0.1':
     resolution: {integrity: sha512-jmEnr/pk0yVkA7mIlHNnxCi+wWzOFUg0WyIotgkKAb2u1J7fAeDBcVNSTjTihbAYNusCLQdW5s9IJ5qwnEufcQ==}
+
+  '@fullybakedlabs/analytics@git+https://github.com/FullyBakedLabs/analytics.git#9243045fbd8d155adf03d424a5acb8bf1085c5e2':
+    resolution: {commit: 9243045fbd8d155adf03d424a5acb8bf1085c5e2, repo: https://github.com/FullyBakedLabs/analytics.git, type: git}
+    version: 0.1.1
+    engines: {node: '>=22'}
 
   '@google-cloud/firestore@7.11.6':
     resolution: {integrity: sha512-EW/O8ktzwLfyWBOsNuhRoMi8lrC3clHM5LVFhGvO1HCsLozCOOXRAlHrYBoE6HL42Sc8yYMuCb2XqcnJ4OOEpw==}
@@ -6958,6 +6966,8 @@ snapshots:
       tslib: 2.8.1
 
   '@firebase/webchannel-wrapper@1.0.1': {}
+
+  '@fullybakedlabs/analytics@git+https://github.com/FullyBakedLabs/analytics.git#9243045fbd8d155adf03d424a5acb8bf1085c5e2': {}
 
   '@google-cloud/firestore@7.11.6':
     dependencies:

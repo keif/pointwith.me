@@ -1,0 +1,51 @@
+import type {AnalyticsConfig} from '@fullybakedlabs/analytics';
+import {createBrowserAnalytics} from '@fullybakedlabs/analytics/browser';
+
+// Swapping providers is a config edit here. `domains` keeps dev and previews out of the stats.
+export const analyticsConfig: AnalyticsConfig = {
+    provider: 'umami',
+    host: 'https://analytics.fullybakedlabs.com',
+    websiteId: 'REPLACE_WITH_UMAMI_WEBSITE_ID',
+    domains: ['pointpal.app'],
+    enabled: import.meta.env.PROD,
+};
+
+export const analytics = createBrowserAnalytics(analyticsConfig);
+
+// Table URLs carry the owner's user ID and the table ID, so every /table/... view reports as /table.
+export const cleanPath = (pathname: string): string =>
+    pathname.replace(/^\/table(\/.*)?$/, '/table');
+
+// Same-origin URLs lose their query and hash and get the path cleaned; other origins pass through.
+export const cleanUrl = (raw: string, origin = window.location.origin): string => {
+    try {
+        const url = new URL(raw, origin);
+        return url.origin === origin ? cleanPath(url.pathname) : raw;
+    } catch {
+        return raw;
+    }
+};
+
+type UmamiPayload = { url?: string; referrer?: string };
+
+// Umami calls this (via data-before-send) just before each request is sent.
+export const scrubPayload = (_type: string, payload: UmamiPayload): UmamiPayload => {
+    if (payload.url) payload.url = cleanUrl(payload.url);
+    if (payload.referrer) payload.referrer = cleanUrl(payload.referrer);
+    return payload;
+};
+
+// Umami reads these attributes when the tracker runs, so they are set right after load() queues it.
+export const tagUmamiScript = (): void => {
+    const el = document.querySelector('script[data-website-id]');
+    if (!el) return;
+    el.setAttribute('data-before-send', 'umamiBeforeSend');
+    el.setAttribute('data-exclude-search', 'true');
+    el.setAttribute('data-exclude-hash', 'true');
+};
+
+export const startAnalytics = (): void => {
+    (window as unknown as { umamiBeforeSend: typeof scrubPayload }).umamiBeforeSend = scrubPayload;
+    analytics.load();
+    tagUmamiScript();
+};
