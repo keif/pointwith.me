@@ -13,16 +13,25 @@ export const analyticsConfig: AnalyticsConfig = {
 export const analytics = createBrowserAnalytics(analyticsConfig);
 
 // Table URLs carry the owner's user ID and the table ID, so every /table/... view reports as /table.
-export const cleanPath = (pathname: string): string =>
-    pathname.replace(/^\/table(\/.*)?$/, '/table');
+// React Router matches case-insensitively and decodes the path, so match the same way here.
+export const cleanPath = (pathname: string): string => {
+    let decoded = pathname;
+    try {
+        decoded = decodeURIComponent(pathname);
+    } catch {
+        // Malformed escapes: match on the raw path.
+    }
+    return /^\/+table(\/|$)/i.test(decoded) ? '/table' : pathname;
+};
 
-// Same-origin URLs lose their query and hash and get the path cleaned; other origins pass through.
+// Same-origin URLs lose their query and hash and get the path cleaned; other origins keep only
+// origin and path, since their query strings can carry identifiers too.
 export const cleanUrl = (raw: string, origin = window.location.origin): string => {
     try {
         const url = new URL(raw, origin);
-        return url.origin === origin ? cleanPath(url.pathname) : raw;
+        return url.origin === origin ? cleanPath(url.pathname) : url.origin + url.pathname;
     } catch {
-        return raw;
+        return '';
     }
 };
 

@@ -27,7 +27,13 @@ Check us out and use it for free today - https://pointpal.app
    ```
 
 2. **Install dependencies**
+
+   `@fullybakedlabs/analytics` is a private repo, so the install needs a GitHub token with read access to
+   `FullyBakedLabs/analytics`. Pass it for one command with an environment-only git rewrite (nothing is saved):
    ```bash
+   GIT_CONFIG_COUNT=1 \
+   GIT_CONFIG_KEY_0="url.https://x-access-token:$(gh auth token)@github.com/.insteadOf" \
+   GIT_CONFIG_VALUE_0="https://github.com/" \
    pnpm install
    ```
 

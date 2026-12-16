@@ -40,6 +40,13 @@ describe('cleanPath', () => {
         ['/dashboard', '/dashboard'],
         ['/settings/jira/callback', '/settings/jira/callback'],
         ['/tables-are-fun', '/tables-are-fun'],
+        ['/TABLE/user123/table456', '/table'],
+        ['/Table/user123/table456', '/table'],
+        ['/%74able/user123/table456', '/table'],
+        ['/%54ABLE/user123/table456', '/table'],
+        ['//table/user123/table456', '/table'],
+        ['/table/%E0%A4%A', '/table'],
+        ['/%E0%A4%A', '/%E0%A4%A'],
     ])('%s -> %s', (input, expected) => {
         expect(cleanPath(input)).toBe(expected);
     });
@@ -53,9 +60,9 @@ describe('cleanUrl', () => {
         );
     });
 
-    it('passes other origins and unparseable input through', () => {
-        expect(cleanUrl('https://example.com/a?b=1', ORIGIN)).toBe('https://example.com/a?b=1');
-        expect(cleanUrl('http://[bad', ORIGIN)).toBe('http://[bad');
+    it('keeps only origin and path for other origins, and drops unparseable input', () => {
+        expect(cleanUrl('https://example.com/a?b=1#c', ORIGIN)).toBe('https://example.com/a');
+        expect(cleanUrl('http://[bad', ORIGIN)).toBe('');
     });
 });
 

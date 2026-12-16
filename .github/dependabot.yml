@@ -1,7 +1,15 @@
 version: 2
+registries:
+  fbl-analytics:
+    type: git
+    url: https://github.com
+    username: x-access-token
+    password: ${{secrets.ANALYTICS_READ_TOKEN}}
 updates:
   - package-ecosystem: npm
     directory: /
+    registries:
+      - fbl-analytics
     schedule:
       interval: weekly
     groups:
