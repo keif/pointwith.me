@@ -1,4 +1,4 @@
 # The private analytics package is built from git on install (its `prepare` script runs tsc);
 # newer pnpm refuses to run that unless it is allowlisted.
 onlyBuiltDependencies:
-  - "@fullybakedlabs/analytics"
+  - "@fullybakedlabs/analytics@git+https://github.com/FullyBakedLabs/analytics.git#9243045fbd8d155adf03d424a5acb8bf1085c5e2"
