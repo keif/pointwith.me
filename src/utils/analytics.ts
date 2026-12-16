@@ -5,7 +5,7 @@ import {createBrowserAnalytics} from '@fullybakedlabs/analytics/browser';
 export const analyticsConfig: AnalyticsConfig = {
     provider: 'umami',
     host: 'https://analytics.fullybakedlabs.com',
-    websiteId: 'REPLACE_WITH_UMAMI_WEBSITE_ID',
+    websiteId: '9bbc2d23-1a04-44b1-8da0-316356350f8c',
     domains: ['pointpal.app'],
     enabled: import.meta.env.PROD,
 };
